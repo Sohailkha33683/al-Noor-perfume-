@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL NOOR PERFUMES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="AL NOOR PERFUMES">
+            <span>AL NOOR® PERFUMES</span>
+        </div>
+        <nav id="navMenu">
+            <a href="#home">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+            <a href="#products">
+                <i class="fa-solid fa-bottle-droplet"></i>
+                Products
+            </a>
+            <a href="#about">
+                <i class="fa-solid fa-circle-info"></i>
+                About
+            </a>
+            <a href="#contact">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+        </nav>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- ================= HOME ================= -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">WELCOME TO</p>
+            <h1>al noor® perfume</h1>
+            <p>Luxury Fragrances•Long Lasting • Premium Quality</p>
+            <a href="#products" class="shop-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section id="products" class="products-section">
+        <div class="section-title">
+            <p>OUR COLLECTION</p>
+            <h2>Premium Perfumes</h2>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="filters">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search" placeholder="Search perfumes..." onkeyup="filterProducts()">
+            </div>
+            <select id="category" onchange="filterProducts()">
+                <option value="">All Categories</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Musk">Musk</option>
+                <option value="Floral">Floral</option>
+                <option value="Oud">Oud</option>
+            </select>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <p class="small-title">ABOUT US</p>
+            <h2>The Essence of Luxury</h2>
+            <p>AL NOOR PERFUMES brings you premium and long-lasting fragrances crafted for those who love elegance, confidence and luxury.</p>
+            <p>Discover fragrances that make every moment special and leave a lasting impression.</p>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact-section">
+        <p class="small-title">GET IN TOUCH</p>
+        <h2>Contact Us</h2>
+        <p>Have any questions or want to place an order?</p>
+        <a href="https://wa.me/919351656301" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+            Chat on WhatsApp
+        </a>
+        <!-- EMAIL -->
+        <a href="mailto:YOUR-EMAIL@gmail.com" class="email-btn">
+            <i class="fa-solid fa-envelope"></i>
+            Email Us
+        </a>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="logo">
+            <img src="images/logo.png" alt="AL NOOR PERFUMES">
+            <span>AL NOOR PERFUMES</span>
+        </div>
+        <p>© 2026 AL NOOR PERFUMES. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ================= FLOATING CART ================= -->
+    <div class="cart-float" onclick="showCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount">0</span>
+    </div>
+
+    <!-- ================= CART MODAL ================= -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-box">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button onclick="closeCart()">×</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+                <h3>Total: ₹<span id="cartTotal">0</span>/-</h3>
+                <button class="cart-order-btn" onclick="orderCartOnWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Order Cart on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
